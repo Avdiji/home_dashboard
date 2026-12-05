@@ -45,12 +45,18 @@ services:
     volumes:
       - ./backend:/app
       - backend-db:/data
+      # `go run .` compiles on every container start; persisting the build
+      # cache makes every start after the first one near-instant.
+      - go-build-cache:/root/.cache/go-build
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/api/persons"]
       interval: 2s
       timeout: 2s
       retries: 30
-      start_period: 10s
+      # A cold `go run .` on a Pi 4 takes well over a minute; failures during
+      # start_period don't count, and it turns healthy as soon as a check
+      # passes, so this only raises the ceiling, not the normal wait.
+      start_period: 300s
     restart: unless-stopped
     depends_on:
       tailscale:
@@ -97,3 +103,4 @@ volumes:
   tailscale-state:
   backend-db:
   frontend-node-modules:
+  go-build-cache:
