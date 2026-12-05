@@ -46,6 +46,10 @@ services:
       - /dev/dri:/dev/dri
     environment:
       - DISPLAY=${DISPLAY:-:0}
+      # Browser-side clock falls back to this zone until a dashboard location
+      # (which carries its own timezone) is picked. after_reboot.sh exports the
+      # host's zone; the default covers a manual `docker compose up`.
+      - TZ=${TZ:-Europe/Berlin}
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
     shm_size: "1gb"

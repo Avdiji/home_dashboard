@@ -51,6 +51,14 @@ fi
 echo "Docker is up."
 
 cd "$(dirname "$0")"
+
+# The chromium container otherwise runs on UTC, so the dashboard clock is
+# off by the host's UTC offset until a location (with its own timezone) is
+# picked in the app. Hand it the host's zone; compose falls back to
+# Europe/Berlin if this comes up empty.
+TZ="$(timedatectl show -p Timezone --value 2>/dev/null || cat /etc/timezone 2>/dev/null || true)"
+export TZ
+
 # "unplugging the Pi" is an unclean shutdown, so any container left over from
 # before the power-cut has a writable layer written mid-kill (chromium
 # profile lock files, crash-restore state, etc.). Reusing that container
