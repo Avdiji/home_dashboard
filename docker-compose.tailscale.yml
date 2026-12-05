@@ -74,6 +74,16 @@ services:
       - ./frontend:/app
       - frontend-node-modules:/app/node_modules
     restart: unless-stopped
+    healthcheck:
+      # Vite only listens after `npm install` (and a dependency re-optimize
+      # after a lockfile change) finish, which can take a minute on a Pi.
+      # chromium waits on this instead of mere container start, since it
+      # never retries a refused first load on its own.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:5173/"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 300s
     depends_on:
       backend:
         condition: service_healthy
@@ -101,7 +111,7 @@ services:
     restart: unless-stopped
     depends_on:
       frontend:
-        condition: service_started
+        condition: service_healthy
 
 volumes:
   tailscale-state:
