@@ -66,11 +66,12 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
-          # Launcher icon + splash from the browser favicon (black glyph, so
-          # white backgrounds in both light and dark mode).
+          # Launcher icon + splash from the browser favicon (black glyph): the
+          # icon on neutral grey, the splash on white. The grey has to be opaque,
+          # Android fills see-through parts of a launcher icon with black.
           mkdir -p .icon && cp public/home.svg .icon/logo.svg
           npx @capacitor/assets generate --android --assetPath .icon \
-            --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff' \
+            --iconBackgroundColor '#9ca3af' --iconBackgroundColorDark '#9ca3af' \
             --splashBackgroundColor '#ffffff' --splashBackgroundColorDark '#ffffff'
           # Version from the tag (v1.2.0 → 1.2.0); versionCode must increase
           # for Android to accept an update, so use the run number.
