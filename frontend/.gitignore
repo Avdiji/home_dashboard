@@ -24,4 +24,4 @@ dist-ssr
 *.sw?
 
 # Capacitor Android project — generated in CI (.github/workflows/release-apk.yml)
-android
+/android

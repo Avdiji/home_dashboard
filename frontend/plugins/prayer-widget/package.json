@@ -1,0 +1,11 @@
+{
+  "name": "prayer-widget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android prayer times widget for the Home Dashboard app (local Capacitor plugin)",
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  }
+}

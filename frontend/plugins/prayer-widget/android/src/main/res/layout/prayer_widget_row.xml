@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tile"
+    style="@style/PrayerWidgetRow">
+
+    <TextView
+        android:id="@+id/tile_name"
+        style="@style/PrayerWidgetRowText"
+        android:layout_width="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/tile_time"
+        style="@style/PrayerWidgetRowText"
+        android:textStyle="bold" />
+</LinearLayout>

@@ -24,6 +24,7 @@
     "loadingPrayerTimes": "Loading prayer times…",
     "prayerFajr": "Fajr",
     "prayerSunrise": "Sunrise",
+    "prayerSunriseShort": "Sunrise",
     "prayerDhuhr": "Dhuhr",
     "prayerAsr": "Asr",
     "prayerMaghrib": "Maghrib",

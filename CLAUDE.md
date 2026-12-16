@@ -270,6 +270,23 @@ only, no `Card` wrapper** — the mega panel is the only card.
   now-section, and each upcoming / recent-file row (the hourly list is
   borderless/integrated, and members stays a subtle chip row — both unshadowed).
 
+### Android prayer times widget (`plugins/prayer-widget/`)
+
+A native home screen widget, shipped in the APK as a **local Capacitor plugin**
+(`"prayer-widget": "file:plugins/prayer-widget"`); `cap sync` links it into the
+generated `android/` project, so the release workflow needs no extra step.
+
+- **The dashboard is the only source.** `core/prayer_widget.js` sends the next
+  `PRAYER_WIDGET_DAYS` days for the picked location, named and formatted like the
+  prayer card, whenever the location, the day or the language changes. The widget
+  stores that and never fetches or computes times. If the app stays unopened for
+  longer than that, the widget asks to open it.
+- **Color mode** follows `core/theme.js`, not the phone. In Auto the widget turns
+  dark at Maghrib and light at sunrise by its own schedule. Its colors repeat
+  `tokens.css` in `res/values/prayer_widget.xml` (with opacity) — change both.
+- **Sizes**: `PrayerWidgetSize` maps the real dp size to a layout (1 column up to
+  full width). The countdown is a `Chronometer`; an alarm redraws at each prayer.
+
 ### Calendar (`views/calendar/`)
 
 Shared family calendar. Events fetched from backend (seeded for now). An event has:

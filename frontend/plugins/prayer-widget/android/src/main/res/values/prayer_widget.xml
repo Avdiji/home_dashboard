@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's light and dark tokens (src/theme/tokens.css): panel, panel-2, ink, muted, accent-2,
+     on-accent. The provider picks the set by the app's theme, not the phone's. Panel and tiles
+     let the wallpaper through: the first two digits are the opacity (D9 = 85%, B3 = 70%). -->
+<resources>
+    <color name="prayer_widget_light_panel">#D9FFFFFF</color>
+    <color name="prayer_widget_light_tile">#B3EEF0F5</color>
+    <color name="prayer_widget_light_ink">#1A1D24</color>
+    <color name="prayer_widget_light_muted">#6B7280</color>
+    <color name="prayer_widget_light_accent">#2563EB</color>
+    <color name="prayer_widget_light_on_accent">#FFFFFF</color>
+    <color name="prayer_widget_dark_panel">#D91A1D24</color>
+    <color name="prayer_widget_dark_tile">#B322262F</color>
+    <color name="prayer_widget_dark_ink">#E8EBF3</color>
+    <color name="prayer_widget_dark_muted">#8B93A3</color>
+    <color name="prayer_widget_dark_accent">#3B82F6</color>
+    <color name="prayer_widget_dark_on_accent">#FFFFFF</color>
+    <dimen name="prayer_widget_radius">16dp</dimen>
+
+    <string name="prayer_widget_name">Prayer times</string>
+    <string name="prayer_widget_description">Next prayer and today\'s times from your dashboard</string>
+    <string name="prayer_widget_countdown">in %s</string>
+    <string name="prayer_widget_empty">Open Home Dashboard to load prayer times</string>
+
+    <style name="PrayerWidgetText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textColor">@color/prayer_widget_light_ink</item>
+    </style>
+    <style name="PrayerWidgetTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">1.5dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/prayer_widget_light_tile</item>
+    </style>
+    <style name="PrayerWidgetRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+    </style>
+    <style name="PrayerWidgetRowText" parent="PrayerWidgetText">
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="PrayerWidgetTileName" parent="PrayerWidgetText">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/prayer_widget_light_muted</item>
+    </style>
+    <style name="PrayerWidgetTileTime" parent="PrayerWidgetText">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

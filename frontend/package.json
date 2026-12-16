@@ -17,6 +17,7 @@
     "motion": "^14.8.0",
     "pdfjs-dist": "^6.4.299",
     "postcss-custom-media": "^12.0.1",
+    "prayer-widget": "file:plugins/prayer-widget",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-i18next": "^17.0.12",

@@ -10,6 +10,7 @@ import { updateSun as updateThemeSun } from "../../../core/theme";
 import { transition } from "../../../core/utils/view_transition";
 import { WeatherDTO } from "../../../core/dto/weather.dto";
 import { PrayerTimesDTO } from "../../../core/dto/prayer_times.dto";
+import { syncPrayerWidget } from "../../../core/prayer_widget";
 import {
   WEEKDAYS_LONG_SUN,
   formatDate,
@@ -284,6 +285,12 @@ export default function useDashboard() {
       cancelled = true;
     };
   }, [location, today]);
+
+  // Android home screen widget — shows the same location's prayer times. Handed
+  // a fresh schedule on the same triggers as above, plus a language change.
+  useEffect(() => {
+    syncPrayerWidget(location, today).catch((e) => console.error("Prayer widget sync failed", e));
+  }, [location, today, i18n.language]);
 
   // Today's timings in day order + which prayer is next, with a live
   // countdown. Compared as location-local minutes-of-day (the timings are the

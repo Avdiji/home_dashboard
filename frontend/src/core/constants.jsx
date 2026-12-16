@@ -73,6 +73,10 @@ export const ALADHAN_TIMINGS_URL = "https://api.aladhan.com/v1/timings";
 // Timings shown on the dashboard, in day order. Sunrise isn't a prayer but
 // marks the end of Fajr, so it's shown (muted) and never the "next" prayer.
 export const PRAYER_KEYS = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
+// Same calculation for a range of days: "<url>/<from>/to/<to>", both "DD-MM-YYYY".
+export const ALADHAN_CALENDAR_URL = "https://api.aladhan.com/v1/calendar/from";
+// Days handed to the Android widget — how long it stays right without the app being opened.
+export const PRAYER_WIDGET_DAYS = 60;
 
 // --- Theme ----------------------------------------------------------------
 // The UI offers three modes: Light, Dark, Auto. Auto resolves light/dark from

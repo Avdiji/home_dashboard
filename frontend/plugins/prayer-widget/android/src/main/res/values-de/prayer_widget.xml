@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_widget_name">Gebetszeiten</string>
+    <string name="prayer_widget_description">Nächstes Gebet und heutige Zeiten aus deinem Dashboard</string>
+    <string name="prayer_widget_countdown">in %s</string>
+    <string name="prayer_widget_empty">Home Dashboard öffnen, um Gebetszeiten zu laden</string>
+</resources>
